@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Список роверов</title></head>
+<body>
+  <h1>Список роверов</h1>
+  <a href="{% url 'home' %}">Главная</a> | <a href="{% url 'rover_add' %}">Добавить</a>
+  <ul>
+    {% for r in rovers %}
+      <li>
+        <a href="{{ r.get_absolute_url }}">{{ r.name|default:r.model }}</a>
+        {% if r.image %} — <img src="{{ r.image.url }}" alt="" style="height:40px;">{% endif %}
+      </li>
+    {% empty %}
+      <li>Роверов нет</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

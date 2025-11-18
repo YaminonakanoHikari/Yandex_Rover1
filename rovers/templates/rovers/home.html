@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Rovers — главная</title></head>
+<body>
+  <h1>Роверы</h1>
+  <p>Здесь немного слов про роверов — крутые машинки для исследований.</p>
+
+  {% if featured and featured.image %}
+    <img src="{{ featured.image.url }}" alt="featured" style="max-width:300px;">
+    <p>Фичер: {{ featured.name }} — {{ featured.model }}</p>
+  {% else %}
+    <p>Пока нет картинок. Можно добавить через админку или форму.</p>
+  {% endif %}
+
+  <p><a href="{% url 'rover_list' %}">Смотреть список роверов</a> | <a href="{% url 'rover_add' %}">Добавить ровера</a></p>
+</body>
+</html>

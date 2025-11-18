@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{ rover.name|default:rover.model }}</title></head>
+<body>
+  <h1>{{ rover.name|default:rover.model }}</h1>
+  <p>Модель: {{ rover.model }}</p>
+  <p>{{ rover.description }}</p>
+  <p>Дата запуска: {{ rover.launch_date }}</p>
+  {% if rover.image %}
+    <img src="{{ rover.image.url }}" alt="" style="max-width:400px;">
+  {% endif %}
+  <p><a href="{% url 'rover_list' %}">← назад к списку</a></p>
+</body>
+</html>
